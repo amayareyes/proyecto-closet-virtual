@@ -1,44 +1,323 @@
 /* ==========================================================================
-   Estilos del componente Footer (provisional)
+   Estilos del componente Footer (diseño moodboard con paleta rosa y calendario)
    ========================================================================== */
 
 .footer-contenedor {
-  background-color: var(--color-superficie);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 251, 247, 0.92) 0%,
+    rgba(251, 213, 224, 0.38) 100%
+  );
   border-top: var(--borde-delicado);
-  padding: var(--espacio-lg) var(--espacio-md);
+  padding: var(--espacio-xl) var(--espacio-md) var(--espacio-md);
   margin-top: auto;
 }
 
 .footer-contenido {
   max-width: var(--ancho-maximo);
   margin: 0 auto;
-  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--espacio-lg);
+  align-items: stretch;
+}
+
+/* Tarjetas estilo tablero moodboard con cinta decorativa */
+.footer-tarjeta {
+  position: relative;
+  background-color: var(--color-superficie);
+  border: var(--borde-delicado);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-moodboard);
+  padding: 1.75rem var(--espacio-lg) var(--espacio-lg);
+}
+
+.footer-cinta {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 72px;
+  height: 18px;
+  background-color: rgba(251, 213, 224, 0.85);
+  border: 1px dashed rgba(212, 175, 119, 0.75);
+  border-radius: 6px;
+}
+
+/* Bloque informativo del proyecto */
+.footer-info {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
+  justify-content: space-between;
+  gap: var(--espacio-md);
+}
+
+.footer-cabecera-marca {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.footer-script-etiqueta {
+  font-size: 1.35rem;
+  line-height: 1.1;
 }
 
 .footer-marca {
-  font-family: var(--fuente-titulos);
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
   color: var(--color-texto);
-}
-
-.footer-script {
-  font-family: var(--fuente-detalles);
-  color: var(--color-acento);
-  font-size: 1.5rem;
 }
 
 .footer-descripcion {
   font-size: var(--texto-sm);
   color: var(--color-texto-suave);
+  max-width: 52ch;
 }
 
-.footer-nota {
+/* Ficha técnica académica */
+.footer-ficha {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  padding-top: var(--espacio-md);
+  border-top: var(--borde-delicado);
+}
+
+.footer-dato {
+  background-color: rgba(255, 245, 247, 0.75);
+  border: 1px solid rgba(244, 166, 189, 0.35);
+  border-radius: var(--radio-sm);
+  padding: 0.75rem 0.95rem;
+}
+
+.footer-dato-integrantes {
+  grid-column: 1 / -1;
+}
+
+.footer-dato dt {
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-acento);
+  margin-bottom: 0.25rem;
+}
+
+.footer-dato dd {
+  font-size: var(--texto-sm);
+  font-weight: 500;
+  color: var(--color-texto);
+  line-height: 1.45;
+}
+
+.footer-lista-integrantes {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.footer-lista-integrantes li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.footer-lista-integrantes li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: var(--color-acento);
+  font-size: 0.75rem;
+}
+
+/* Tarjeta del mini calendario */
+.footer-calendario-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  background: linear-gradient(
+    160deg,
+    var(--color-superficie) 0%,
+    rgba(251, 213, 224, 0.28) 100%
+  );
+}
+
+.calendario-encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.calendario-subtitulo {
+  display: block;
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-texto-suave);
+}
+
+.calendario-mes {
+  font-size: 1.25rem;
+  color: var(--color-texto);
+}
+
+.calendario-badge-entrega {
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  color: var(--color-texto);
+  background-color: var(--color-rosa-suave);
+  border: var(--borde-dorado);
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radio-pildora);
+  white-space: nowrap;
+}
+
+/* Cuadrícula de 7 columnas */
+.calendario-semana,
+.calendario-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.calendario-dia-semana {
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-texto-suave);
+  padding-bottom: 0.2rem;
+}
+
+.calendario-celda {
+  position: relative;
+  min-height: 36px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--texto-xs);
+  font-weight: 500;
+  color: var(--color-texto);
+  background-color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(244, 166, 189, 0.25);
+  transition: var(--transicion-base);
+}
+
+.calendario-celda--vacia {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+/* Resaltado para el día de hoy */
+.calendario-celda--hoy {
+  background-color: var(--color-acento);
+  color: var(--color-blanco);
+  border-color: var(--color-acento);
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(214, 51, 108, 0.28);
+}
+
+/* Resaltado para el 4 de diciembre (Fecha de entrega) */
+.calendario-celda--entrega {
+  background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-lila));
+  color: var(--color-acento-hover);
+  border: 1.5px solid var(--color-dorado);
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(212, 175, 119, 0.28);
+}
+
+/* Estado combinado cuando hoy coincide con el 4 de diciembre */
+.calendario-celda--ambos {
+  background: linear-gradient(135deg, var(--color-acento), var(--color-acento-hover));
+  color: var(--color-blanco);
+  border: 2px solid var(--color-dorado);
+}
+
+.calendario-marca-entrega {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 0.55rem;
+  line-height: 1;
+  color: var(--color-dorado);
+}
+
+.calendario-celda--entrega:not(.calendario-celda--ambos) .calendario-marca-entrega {
+  color: var(--color-acento);
+}
+
+/* Leyenda inferior del calendario */
+.calendario-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  padding-top: 0.65rem;
+  margin-top: auto;
+  border-top: var(--borde-delicado);
+}
+
+.leyenda-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-size: var(--texto-xs);
   color: var(--color-texto-suave);
-  opacity: 0.85;
+  font-weight: 500;
+}
+
+.leyenda-punto {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.leyenda-punto--hoy {
+  background-color: var(--color-acento);
+}
+
+.leyenda-punto--entrega {
+  background: linear-gradient(135deg, var(--color-rosa-medio), var(--color-lila));
+  border: 1.5px solid var(--color-dorado);
+}
+
+/* Línea final de derechos */
+.footer-pie-inferior {
+  max-width: var(--ancho-maximo);
+  margin: var(--espacio-md) auto 0;
+  padding-top: var(--espacio-md);
+  border-top: var(--borde-delicado);
+  text-align: center;
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+/* Adaptación responsiva para tablet y móvil */
+@media (max-width: 900px) {
+  .footer-contenido {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-contenedor {
+    padding: var(--espacio-lg) 1rem var(--espacio-md);
+  }
+
+  .footer-tarjeta {
+    padding: 1.5rem 1.1rem 1.25rem;
+  }
+
+  .footer-ficha {
+    grid-template-columns: 1fr;
+  }
+
+  .calendario-celda {
+    min-height: 32px;
+    border-radius: 10px;
+  }
 }

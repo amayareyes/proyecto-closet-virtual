@@ -8,7 +8,7 @@
   gap: var(--espacio-xl);
 }
 
-/* Bienvenida Hero */
+/* Bienvenida Hero con titular principal en Playfair Display */
 .inicio-hero {
   position: relative;
   text-align: center;
@@ -16,7 +16,7 @@
   background: linear-gradient(
     135deg,
     var(--color-superficie) 0%,
-    rgba(251, 213, 224, 0.45) 55%,
+    rgba(251, 213, 224, 0.48) 55%,
     rgba(232, 213, 242, 0.45) 100%
   );
   overflow: hidden;
@@ -37,13 +37,22 @@
 }
 
 .inicio-titulo {
-  font-size: clamp(2rem, 4.5vw, 3rem);
-  margin-bottom: var(--espacio-sm);
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2.1rem, 4.8vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 0.45rem;
 }
 
-.inicio-script {
-  font-size: clamp(2.4rem, 5vw, 3.5rem);
-  display: inline-block;
+.inicio-titulo-enfasis {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  color: var(--color-acento);
+}
+
+.inicio-lema {
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  margin-bottom: 0.55rem;
 }
 
 .inicio-subtitulo {
@@ -72,7 +81,7 @@
   justify-content: space-between;
   gap: var(--espacio-md);
   flex-wrap: wrap;
-  margin-bottom: var(--espacio-lg);
+  margin-bottom: var(--espacio-md);
   padding-bottom: var(--espacio-md);
   border-bottom: var(--borde-delicado);
 }
@@ -93,16 +102,41 @@
   flex-wrap: wrap;
 }
 
+.icono-btn-rotar {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.35s ease;
+}
+
+.btn-generar-outfit:hover .icono-btn-rotar {
+  transform: rotate(180deg);
+}
+
 .outfit-dia-botones .btn-primario:disabled {
-  opacity: 0.85;
+  opacity: 0.88;
   cursor: default;
   transform: none;
   background-color: var(--color-dorado);
 }
 
+.outfit-dia-resumen {
+  margin-bottom: var(--espacio-md);
+}
+
+.outfit-dia-pill {
+  display: inline-block;
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  color: var(--color-acento);
+  background-color: var(--color-rosa-suave);
+  border: var(--borde-delicado);
+  padding: 0.25rem 0.85rem;
+  border-radius: var(--radio-pildora);
+}
+
 .outfit-dia-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
   gap: var(--espacio-md);
 }
 
@@ -122,7 +156,7 @@
 
 .accesos-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: var(--espacio-md);
 }
 
@@ -131,30 +165,45 @@
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  transition: var(--transicion-base);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease,
+    background-color 0.28s ease;
 }
 
 .acceso-tarjeta:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px);
   border-color: var(--color-rosa-medio);
   box-shadow: var(--sombra-media);
+  background-color: var(--color-blanco);
 }
 
 .acceso-superior {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .acceso-icono {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: var(--radio-sm);
   background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-lila));
+  border: var(--borde-delicado);
+  color: var(--color-acento);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.35rem;
+  transition: transform 0.28s ease, background 0.28s ease;
+}
+
+.acceso-icono svg {
+  width: 22px;
+  height: 22px;
+}
+
+.acceso-tarjeta:hover .acceso-icono {
+  transform: scale(1.08) rotate(-3deg);
+  border-color: var(--color-rosa-medio);
 }
 
 .acceso-badge {
@@ -177,13 +226,49 @@
 }
 
 .acceso-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-size: var(--texto-sm);
   font-weight: 600;
   color: var(--color-acento);
 }
 
+.acceso-flecha {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.acceso-tarjeta:hover .acceso-flecha {
+  transform: translateX(4px);
+}
+
+/* Adaptación responsiva para dispositivos móviles */
 @media (max-width: 640px) {
+  .inicio-pagina {
+    gap: var(--espacio-lg);
+  }
+
+  .inicio-hero {
+    padding: 1.75rem 1.15rem;
+  }
+
+  .inicio-acciones-hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .inicio-outfit-dia {
     padding: var(--espacio-md);
+  }
+
+  .outfit-dia-botones {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .outfit-dia-botones .btn-primario,
+  .outfit-dia-botones .btn-secundario {
+    width: 100%;
   }
 }
