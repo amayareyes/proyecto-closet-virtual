@@ -1,15 +1,29 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  Check,
+  Heart,
+  Layers,
+  Plus,
+  Shuffle,
+  Trash2,
+  X,
+} from 'lucide-react';
 import { useCloset } from '../context/ClosetContext';
+import PrendaVisual, {
+  ETIQUETAS_CATEGORIA,
+  IconoCategoria,
+} from '../components/PrendaVisual';
 import './CreadorOutfits.css';
 
-// Categorías ordenadas para el selector y la disposición en el lienzo moodboard
+// Categorías ordenadas para el selector y el lienzo collage
 const CATEGORIAS_OUTFIT = [
-  { id: 'tops', etiqueta: 'Tops', icono: '👚' },
-  { id: 'bottoms', etiqueta: 'Bottoms', icono: '👖' },
-  { id: 'vestidos', etiqueta: 'Vestidos', icono: '👗' },
-  { id: 'zapatos', etiqueta: 'Zapatos', icono: '👠' },
-  { id: 'accesorios', etiqueta: 'Accesorios', icono: '👜' },
+  { id: 'tops', etiqueta: 'Tops' },
+  { id: 'bottoms', etiqueta: 'Bottoms' },
+  { id: 'vestidos', etiqueta: 'Vestidos' },
+  { id: 'zapatos', etiqueta: 'Zapatos' },
+  { id: 'accesorios', etiqueta: 'Accesorios' },
 ];
 
 // Estado inicial del lienzo con una ranura por categoría
@@ -22,24 +36,9 @@ const LIENZO_INICIAL = {
 };
 
 /**
- * Verifica si la cadena de imagen corresponde a una URL o ruta gráfica válida.
- * @param {string} valor - Valor almacenado en la propiedad imagen de la prenda.
- * @returns {boolean} Verdadero si es URL o data URI.
- */
-function esUrlDeImagen(valor) {
-  if (!valor || typeof valor !== 'string') return false;
-  return (
-    valor.startsWith('http://') ||
-    valor.startsWith('https://') ||
-    valor.startsWith('data:') ||
-    valor.startsWith('/')
-  );
-}
-
-/**
  * Elige un elemento al azar de una lista dada.
  * @param {Array} lista - Arreglo de prendas candidatas.
- * @returns {Object|null} Prenda elegida o null si la lista está vacía.
+ * @returns {Object|null} Prenda elegida o null si está vacía.
  */
 function elegirPrendaAleatoria(lista) {
   if (!lista || lista.length === 0) return null;
@@ -50,15 +49,16 @@ function elegirPrendaAleatoria(lista) {
 /**
  * Construye una firma textual para comparar dos estados del lienzo y evitar repeticiones.
  * @param {Object} seleccion - Mapa de categoría a prenda seleccionada.
- * @returns {string} Firma única de los identificadores presentes en el lienzo.
+ * @returns {string} Firma única de los identificadores presentes.
  */
 function obtenerFirmaLienzo(seleccion) {
-  return CATEGORIAS_OUTFIT.map((cat) => `${cat.id}:${seleccion[cat.id]?.id || ''}`).join('|');
+  return CATEGORIAS_OUTFIT.map((cat) => `${cat.id}:${seleccion[cat.id]?.id || ''}`).join(
+    '|'
+  );
 }
 
 /**
- * Genera una combinación aleatoria coherente con una prenda por categoría:
- * alterna entre vestido o conjunto (top + bottom), sumando zapatos y accesorios si existen.
+ * Genera una combinación aleatoria coherente con una prenda por categoría.
  * @param {Array} prendas - Inventario completo disponible en ClosetContext.
  * @returns {Object} Nuevo mapa de prendas seleccionadas por categoría.
  */
@@ -89,7 +89,6 @@ function construirCombinacionAleatoria(prendas) {
   nuevoLienzo.zapatos = elegirPrendaAleatoria(porCategoria.zapatos);
   nuevoLienzo.accesorios = elegirPrendaAleatoria(porCategoria.accesorios);
 
-  // Respaldo: si faltaron piezas para alcanzar al menos 2 prendas, completar con otras categorías disponibles
   const cantidadActual = Object.values(nuevoLienzo).filter(Boolean).length;
   if (cantidadActual < 2) {
     for (const categoria of CATEGORIAS_OUTFIT) {
@@ -103,7 +102,7 @@ function construirCombinacionAleatoria(prendas) {
 }
 
 /**
- * Determina la ocasión predominante de las prendas elegidas para enriquecer el outfit guardado.
+ * Determina la ocasión predominante de las prendas elegidas.
  * @param {Array} prendasElegidas - Arreglo de prendas seleccionadas en el lienzo.
  * @returns {string} Etiqueta de ocasión representativa.
  */
@@ -120,8 +119,8 @@ function obtenerOcasionPrincipal(prendasElegidas) {
 
 /**
  * Pantalla Creador de Outfits:
- * Permite explorar prendas por categoría, componer un outfit en un lienzo tipo moodboard,
- * generar combinaciones aleatorias y guardar el conjunto en Favoritos.
+ * Lienzo collage al centro/principal, selector lateral en escritorio
+ * y panel inferior deslizable en móvil. Mantiene validación y guardado actuales.
  */
 function CreadorOutfits() {
   const { prendas, guardarOutfit, alternarFavorito } = useCloset();
@@ -131,8 +130,9 @@ function CreadorOutfits() {
   const [nombreOutfit, setNombreOutfit] = useState('');
   const [errorValidacion, setErrorValidacion] = useState('');
   const [confirmacionGuardado, setConfirmacionGuardado] = useState(null);
+  const [panelMovilAbierto, setPanelMovilAbierto] = useState(false);
 
-  // Agrupa el inventario por categoría para consultar conteos y listados de forma eficiente
+  // Agrupa el inventario por categoría para consultar conteos y listados
   const prendasPorCategoria = useMemo(() => {
     const mapa = {
       tops: [],
@@ -149,7 +149,7 @@ function CreadorOutfits() {
     return mapa;
   }, [prendas]);
 
-  // Prendas actualmente colocadas en el lienzo en orden editorial
+  // Prendas actualmente colocadas en el lienzo collage
   const prendasEnLienzo = useMemo(
     () =>
       CATEGORIAS_OUTFIT.map((cat) => seleccionPorCategoria[cat.id]).filter(Boolean),
@@ -158,9 +158,7 @@ function CreadorOutfits() {
 
   const prendasDeCategoriaActiva = prendasPorCategoria[categoriaActiva] || [];
 
-  /**
-   * Selecciona una prenda para su categoría o la retira si ya estaba elegida.
-   */
+  // Selecciona o retira una prenda de su categoría
   const manejarSeleccionPrenda = (prenda) => {
     setSeleccionPorCategoria((prev) => {
       const yaSeleccionada = prev[prenda.categoria]?.id === prenda.id;
@@ -173,9 +171,7 @@ function CreadorOutfits() {
     setConfirmacionGuardado(null);
   };
 
-  /**
-   * Retira del lienzo la prenda asignada a la categoría indicada.
-   */
+  // Retira una prenda del lienzo
   const manejarQuitarDeLienzo = (categoriaId) => {
     setSeleccionPorCategoria((prev) => ({
       ...prev,
@@ -185,23 +181,17 @@ function CreadorOutfits() {
     setConfirmacionGuardado(null);
   };
 
-  /**
-   * Limpia todas las prendas seleccionadas en el lienzo.
-   */
+  // Limpia todas las prendas del lienzo
   const manejarLimpiarLienzo = () => {
     setSeleccionPorCategoria(LIENZO_INICIAL);
     setErrorValidacion('');
     setConfirmacionGuardado(null);
   };
 
-  /**
-   * Rellena el lienzo automáticamente con una combinación aleatoria distinta a la actual cuando sea posible.
-   */
+  // Genera una combinación aleatoria evitando repetir la actual
   const manejarCombinacionAleatoria = () => {
     if (prendas.length === 0) {
-      setErrorValidacion(
-        'No se encontraron prendas disponibles en su clóset para generar una combinación.'
-      );
+      setErrorValidacion('No tienes prendas en tu clóset todavía.');
       return;
     }
 
@@ -223,25 +213,19 @@ function CreadorOutfits() {
     setConfirmacionGuardado(null);
   };
 
-  /**
-   * Valida los requisitos del outfit y lo almacena mediante guardarOutfit y alternarFavorito.
-   */
+  // Valida y guarda el outfit en favoritos
   const manejarGuardarOutfit = (evento) => {
     evento.preventDefault();
     const nombreLimpio = nombreOutfit.trim();
 
     if (prendasEnLienzo.length < 2) {
-      setErrorValidacion(
-        'Por favor, seleccione al menos dos prendas para conformar su outfit antes de guardarlo.'
-      );
+      setErrorValidacion('Elige al menos dos prendas para armar tu outfit.');
       setConfirmacionGuardado(null);
       return;
     }
 
     if (!nombreLimpio) {
-      setErrorValidacion(
-        'Por favor, ingrese un nombre obligatorio para identificar su outfit.'
-      );
+      setErrorValidacion('Ponle un nombre a tu outfit antes de guardarlo.');
       setConfirmacionGuardado(null);
       return;
     }
@@ -252,7 +236,6 @@ function CreadorOutfits() {
       ocasion: obtenerOcasionPrincipal(prendasEnLienzo),
     });
 
-    // Marca el conjunto creado como favorito para que aparezca de inmediato en la sección Favoritos
     alternarFavorito(outfitGuardado.id);
 
     setErrorValidacion('');
@@ -265,34 +248,208 @@ function CreadorOutfits() {
 
   return (
     <div className="creador-pagina">
-      {/* Encabezado editorial de la sección */}
       <header className="encabezado-seccion">
-        <span className="detalle-script">Estudio de combinaciones</span>
-        <h1>Creador de Outfits</h1>
-        <p>
-          Seleccione hasta una prenda por categoría, visualice su composición en el
-          lienzo tipo moodboard y conserve sus conjuntos favoritos.
-        </p>
+        <h1>
+          Arma tu <span className="titulo-cursiva">outfit</span>
+        </h1>
+        <p>Combina tus prendas en el collage y guarda tus looks favoritos.</p>
       </header>
 
       <div className="creador-workspace">
-        {/* Columna izquierda: Selector de prendas por categoría */}
+        {/* Lienzo grande al centro / izquierda en escritorio */}
         <section
-          className="creador-selector tarjeta-editorial"
-          aria-labelledby="titulo-selector-prendas"
+          className="creador-lienzo-panel tarjeta-editorial"
+          aria-labelledby="titulo-lienzo-collage"
         >
           <div className="creador-panel-cabecera">
             <div>
-              <h2 id="titulo-selector-prendas" className="titulo-editorial creador-panel-titulo">
-                Selector de prendas
+              <h2 id="titulo-lienzo-collage" className="titulo-editorial creador-panel-titulo">
+                Tu collage
               </h2>
               <p className="creador-panel-subtitulo">
-                Explore cada categoría y elija una pieza para añadirla al lienzo.
+                {prendasEnLienzo.length === 0
+                  ? 'Elige al menos dos prendas para empezar.'
+                  : `${prendasEnLienzo.length} ${
+                      prendasEnLienzo.length === 1 ? 'prenda elegida' : 'prendas elegidas'
+                    }`}
               </p>
+            </div>
+
+            <div className="creador-lienzo-acciones">
+              <button
+                type="button"
+                className="btn-secundario creador-btn-accion"
+                onClick={manejarCombinacionAleatoria}
+              >
+                <Shuffle size={15} strokeWidth={2} aria-hidden="true" />
+                <span>Sorpréndeme</span>
+              </button>
+
+              {prendasEnLienzo.length > 0 && (
+                <button
+                  type="button"
+                  className="creador-btn-limpiar"
+                  onClick={manejarLimpiarLienzo}
+                  aria-label="Limpiar lienzo"
+                >
+                  <Trash2 size={15} strokeWidth={1.9} aria-hidden="true" />
+                  <span>Limpiar</span>
+                </button>
+              )}
             </div>
           </div>
 
-          {/* Chips / pestañas para cambiar entre categorías */}
+          {/* Botón rápido visible en móvil para abrir el panel inferior deslizable */}
+          <button
+            type="button"
+            className="creador-btn-abrir-movil"
+            onClick={() => setPanelMovilAbierto(true)}
+          >
+            <Plus size={16} strokeWidth={2.2} aria-hidden="true" />
+            <span>Elegir prendas de tu clóset</span>
+          </button>
+
+          {/* Área principal del collage */}
+          <div className="creador-collage" aria-label="Prendas elegidas en el collage">
+            {prendasEnLienzo.length > 0 ? (
+              <div className="creador-collage-grid">
+                {CATEGORIAS_OUTFIT.map((categoria) => {
+                  const prenda = seleccionPorCategoria[categoria.id];
+                  if (!prenda) return null;
+
+                  return (
+                    <article
+                      key={categoria.id}
+                      className={`collage-card collage-card--${categoria.id}`}
+                    >
+                      <button
+                        type="button"
+                        className="collage-card-quitar"
+                        onClick={() => manejarQuitarDeLienzo(categoria.id)}
+                        aria-label={`Quitar ${prenda.nombre}`}
+                      >
+                        <X size={14} strokeWidth={2.2} aria-hidden="true" />
+                      </button>
+
+                      <div className="collage-card-marco">
+                        <PrendaVisual prenda={prenda} iconoSize={30} />
+                        <span className="collage-card-categoria">
+                          {categoria.etiqueta}
+                        </span>
+                      </div>
+
+                      <div className="collage-card-cuerpo">
+                        <h3 className="collage-card-nombre">{prenda.nombre}</h3>
+                        <span className="collage-card-meta">
+                          {prenda.color} · {prenda.ocasion}
+                        </span>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="creador-collage-vacio">
+                <span className="creador-collage-vacio-icono" aria-hidden="true">
+                  <Layers size={28} strokeWidth={1.7} />
+                </span>
+                <h3 className="titulo-editorial">Tu lienzo está vacío</h3>
+                <p>
+                  Elige piezas desde el selector o toca <strong>Sorpréndeme</strong>{' '}
+                  para ver una idea al instante.
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Formulario para nombrar y guardar el outfit */}
+          <form className="creador-formulario" onSubmit={manejarGuardarOutfit} noValidate>
+            <div className="creador-campo-grupo">
+              <label htmlFor="nombre-outfit" className="creador-etiqueta">
+                Nombre de tu outfit
+              </label>
+
+              <div className="creador-fila-guardar">
+                <input
+                  id="nombre-outfit"
+                  type="text"
+                  className="creador-input"
+                  value={nombreOutfit}
+                  onChange={(e) => {
+                    setNombreOutfit(e.target.value);
+                    if (errorValidacion) setErrorValidacion('');
+                  }}
+                  placeholder="Ej. Look rosa de fin de semana"
+                  maxLength={80}
+                />
+
+                <button type="submit" className="btn-primario">
+                  <Heart size={16} strokeWidth={2} aria-hidden="true" />
+                  <span>Guardar</span>
+                </button>
+              </div>
+            </div>
+
+            {errorValidacion && (
+              <div className="creador-alerta creador-alerta--error" role="alert">
+                <span>{errorValidacion}</span>
+              </div>
+            )}
+
+            {confirmacionGuardado && (
+              <div className="creador-alerta creador-alerta--exito" role="status">
+                <span>
+                  <Check size={16} strokeWidth={2.2} aria-hidden="true" /> Guardado:{' '}
+                  <strong>{confirmacionGuardado.nombre}</strong>
+                </span>
+                <Link to="/favoritos" className="creador-enlace-favoritos">
+                  <span>Ver favoritos</span>
+                  <ArrowRight size={14} strokeWidth={2.1} aria-hidden="true" />
+                </Link>
+              </div>
+            )}
+          </form>
+        </section>
+
+        {/* Backdrop en móvil cuando el panel inferior deslizable está abierto */}
+        {panelMovilAbierto && (
+          <div
+            className="creador-panel-backdrop"
+            onClick={() => setPanelMovilAbierto(false)}
+            aria-hidden="true"
+          />
+        )}
+
+        {/* Panel lateral en escritorio / panel inferior deslizable en móvil */}
+        <aside
+          className={`creador-selector tarjeta-editorial ${
+            panelMovilAbierto ? 'abierto' : ''
+          }`}
+          aria-labelledby="titulo-selector-prendas"
+        >
+          <div className="creador-sheet-manija" aria-hidden="true" />
+
+          <div className="creador-panel-cabecera">
+            <div>
+              <h2 id="titulo-selector-prendas" className="titulo-editorial creador-panel-titulo">
+                Tus prendas
+              </h2>
+              <p className="creador-panel-subtitulo">
+                Toca una prenda para ponerla o quitarla.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              className="creador-sheet-cerrar"
+              onClick={() => setPanelMovilAbierto(false)}
+              aria-label="Cerrar selector de prendas"
+            >
+              <X size={18} strokeWidth={2} />
+            </button>
+          </div>
+
+          {/* Pestañas de categoría */}
           <div
             className="creador-categorias"
             role="tablist"
@@ -315,10 +472,11 @@ function CreadorOutfits() {
                   {tieneSeleccion && (
                     <span
                       className="creador-chip-marca"
-                      title="Categoría con prenda elegida"
+                      title="Categoría seleccionada"
                       aria-hidden="true"
                     />
                   )}
+                  <IconoCategoria categoria={categoria.id} size={14} />
                   <span>{categoria.etiqueta}</span>
                   <span className="creador-chip-cantidad">{totalCategoria}</span>
                 </button>
@@ -326,17 +484,17 @@ function CreadorOutfits() {
             })}
           </div>
 
-          {/* Listado de prendas de la categoría activa */}
-          <div role="tabpanel" aria-label={`Prendas de la categoría ${categoriaActiva}`}>
+          {/* Lista de prendas de la categoría activa */}
+          <div
+            className="creador-selector-scroll"
+            role="tabpanel"
+            aria-label={`Prendas de ${ETIQUETAS_CATEGORIA[categoriaActiva] || categoriaActiva}`}
+          >
             {prendasDeCategoriaActiva.length > 0 ? (
               <div className="creador-catalogo-grid">
                 {prendasDeCategoriaActiva.map((prenda) => {
                   const estaElegida =
                     seleccionPorCategoria[prenda.categoria]?.id === prenda.id;
-                  const esUrl = esUrlDeImagen(prenda.imagen);
-                  const infoCategoria = CATEGORIAS_OUTFIT.find(
-                    (c) => c.id === prenda.categoria
-                  );
 
                   return (
                     <button
@@ -348,37 +506,18 @@ function CreadorOutfits() {
                       onClick={() => manejarSeleccionPrenda(prenda)}
                       aria-pressed={estaElegida}
                     >
-                      <div
-                        className="creador-prenda-marco"
-                        style={
-                          !esUrl
-                            ? { backgroundColor: prenda.imagen || 'var(--color-rosa-suave)' }
-                            : undefined
-                        }
-                      >
-                        {esUrl ? (
-                          <img
-                            src={prenda.imagen}
-                            alt={prenda.nombre}
-                            className="creador-prenda-imagen"
-                            loading="lazy"
-                          />
-                        ) : (
-                          <span className="creador-prenda-icono" aria-hidden="true">
-                            {infoCategoria?.icono || '✦'}
-                          </span>
-                        )}
-
+                      <div className="creador-prenda-marco">
+                        <PrendaVisual prenda={prenda} iconoSize={24} />
                         {estaElegida && (
-                          <span className="creador-prenda-badge-elegida">Elegida</span>
+                          <span className="creador-prenda-badge-elegida" aria-label="Elegida">
+                            <Check size={13} strokeWidth={2.5} aria-hidden="true" />
+                          </span>
                         )}
                       </div>
 
                       <div className="creador-prenda-info">
                         <span className="creador-prenda-nombre">{prenda.nombre}</span>
-                        <span className="creador-prenda-detalle">
-                          {prenda.color} · {prenda.ocasion}
-                        </span>
+                        <span className="creador-prenda-detalle">{prenda.color}</span>
                       </div>
                     </button>
                   );
@@ -386,173 +525,11 @@ function CreadorOutfits() {
               </div>
             ) : (
               <div className="creador-catalogo-vacio">
-                <p>No hay prendas registradas actualmente en esta categoría.</p>
+                <p>No tienes prendas en esta categoría.</p>
               </div>
             )}
           </div>
-        </section>
-
-        {/* Columna derecha: Lienzo moodboard y formulario de guardado */}
-        <section
-          className="creador-lienzo-panel tarjeta-editorial"
-          aria-labelledby="titulo-lienzo-moodboard"
-        >
-          <div className="creador-panel-cabecera">
-            <div>
-              <h2 id="titulo-lienzo-moodboard" className="titulo-editorial creador-panel-titulo">
-                Lienzo moodboard
-              </h2>
-              <p className="creador-panel-subtitulo">
-                Una prenda por categoría para visualizar su combinación.
-              </p>
-            </div>
-
-            <div className="creador-lienzo-acciones">
-              <span className="creador-contador-piezas">
-                {prendasEnLienzo.length}{' '}
-                {prendasEnLienzo.length === 1 ? 'prenda' : 'prendas'}
-              </span>
-
-              <button
-                type="button"
-                className="btn-secundario"
-                onClick={manejarCombinacionAleatoria}
-              >
-                ✦ Combinación aleatoria
-              </button>
-
-              {prendasEnLienzo.length > 0 && (
-                <button
-                  type="button"
-                  className="creador-btn-limpiar"
-                  onClick={manejarLimpiarLienzo}
-                >
-                  Limpiar lienzo
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Tablero visual con tarjetas inclinadas y sombra rosada */}
-          <div className="creador-moodboard" aria-label="Prendas elegidas en el lienzo">
-            {prendasEnLienzo.length > 0 ? (
-              <div className="creador-moodboard-grid">
-                {CATEGORIAS_OUTFIT.map((categoria) => {
-                  const prenda = seleccionPorCategoria[categoria.id];
-                  if (!prenda) return null;
-
-                  const esUrl = esUrlDeImagen(prenda.imagen);
-
-                  return (
-                    <article
-                      key={categoria.id}
-                      className={`moodboard-pieza moodboard-pieza--${categoria.id}`}
-                    >
-                      <span className="moodboard-pieza-cinta" aria-hidden="true" />
-
-                      <button
-                        type="button"
-                        className="moodboard-btn-quitar"
-                        onClick={() => manejarQuitarDeLienzo(categoria.id)}
-                        aria-label={`Quitar ${prenda.nombre} del lienzo`}
-                      >
-                        ✕ Quitar
-                      </button>
-
-                      <div
-                        className="moodboard-pieza-marco"
-                        style={
-                          !esUrl
-                            ? { backgroundColor: prenda.imagen || 'var(--color-rosa-suave)' }
-                            : undefined
-                        }
-                      >
-                        {esUrl ? (
-                          <img
-                            src={prenda.imagen}
-                            alt={prenda.nombre}
-                            className="moodboard-pieza-imagen"
-                            loading="lazy"
-                          />
-                        ) : (
-                          <span className="creador-prenda-icono" aria-hidden="true">
-                            {categoria.icono}
-                          </span>
-                        )}
-
-                        <span className="moodboard-pieza-categoria">
-                          {categoria.etiqueta}
-                        </span>
-                      </div>
-
-                      <div className="moodboard-pieza-cuerpo">
-                        <h3 className="moodboard-pieza-nombre">{prenda.nombre}</h3>
-                        <span className="moodboard-pieza-meta">
-                          {prenda.color} · {prenda.ocasion}
-                        </span>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="creador-moodboard-vacio">
-                <span className="detalle-script">Su tablero está listo</span>
-                <p>
-                  Seleccione prendas desde el panel de categorías o pulse{' '}
-                  <strong>Combinación aleatoria</strong> para rellenar el lienzo
-                  automáticamente.
-                </p>
-              </div>
-            )}
-          </div>
-
-          {/* Formulario para nombrar y guardar el outfit */}
-          <form className="creador-formulario" onSubmit={manejarGuardarOutfit} noValidate>
-            <div className="creador-campo-grupo">
-              <label htmlFor="nombre-outfit" className="creador-etiqueta">
-                Nombre del outfit
-              </label>
-
-              <div className="creador-fila-guardar">
-                <input
-                  id="nombre-outfit"
-                  type="text"
-                  className="creador-input"
-                  value={nombreOutfit}
-                  onChange={(e) => {
-                    setNombreOutfit(e.target.value);
-                    if (errorValidacion) setErrorValidacion('');
-                  }}
-                  placeholder="Ej. Conjunto romántico de tarde"
-                  maxLength={80}
-                />
-
-                <button type="submit" className="btn-primario">
-                  Guardar outfit
-                </button>
-              </div>
-            </div>
-
-            {errorValidacion && (
-              <div className="creador-alerta creador-alerta--error" role="alert">
-                <span>{errorValidacion}</span>
-              </div>
-            )}
-
-            {confirmacionGuardado && (
-              <div className="creador-alerta creador-alerta--exito" role="status">
-                <span>
-                  Su outfit <strong>«{confirmacionGuardado.nombre}»</strong> ha sido
-                  guardado satisfactoriamente en su colección.
-                </span>
-                <Link to="/favoritos" className="creador-enlace-favoritos">
-                  Ir a Favoritos →
-                </Link>
-              </div>
-            )}
-          </form>
-        </section>
+        </aside>
       </div>
     </div>
   );

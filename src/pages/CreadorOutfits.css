@@ -1,44 +1,45 @@
 /* ==========================================================================
    Estilos de la página CreadorOutfits
-   Diseño editorial tipo moodboard con tokens globales y adaptación responsiva
+   Lienzo grande protagonista al centro/izquierda, selector lateral en escritorio
+   y panel inferior deslizable en móvil
    ========================================================================== */
 
 .creador-pagina {
   display: flex;
   flex-direction: column;
-  gap: var(--espacio-lg);
+  gap: var(--espacio-md);
 }
 
-/* Distribución principal: selector a la izquierda y lienzo moodboard a la derecha */
+/* Escritorio: lienzo protagonista a la izquierda y selector lateral a la derecha */
 .creador-workspace {
   display: grid;
-  grid-template-columns: minmax(300px, 1.05fr) minmax(340px, 1.25fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.95fr);
   gap: var(--espacio-lg);
   align-items: start;
 }
 
 /* ==========================================================================
-   Panel izquierdo: Selector de prendas por categoría
+   Lienzo collage principal
    ========================================================================== */
 
-.creador-selector {
-  padding: var(--espacio-md);
+.creador-lienzo-panel {
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: var(--espacio-md);
+  gap: 1.25rem;
 }
 
 .creador-panel-cabecera {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--espacio-sm);
   flex-wrap: wrap;
 }
 
 .creador-panel-titulo {
-  font-size: var(--texto-xl);
-  margin-bottom: 0.2rem;
+  font-size: 1.5rem;
+  font-weight: 600;
 }
 
 .creador-panel-subtitulo {
@@ -46,400 +47,208 @@
   color: var(--color-texto-suave);
 }
 
-/* Pestañas / chips de categorías */
-.creador-categorias {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.creador-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.5rem 0.95rem;
-  border-radius: var(--radio-pildora);
-  background-color: var(--color-fondo);
-  border: var(--borde-delicado);
-  color: var(--color-texto);
-  font-size: var(--texto-sm);
-  font-weight: 500;
-  transition: var(--transicion-base);
-}
-
-.creador-chip:hover {
-  background-color: var(--color-rosa-suave);
-  border-color: var(--color-rosa-medio);
-}
-
-.creador-chip.activo {
-  background-color: var(--color-acento);
-  border-color: var(--color-acento);
-  color: var(--color-blanco);
-  box-shadow: var(--sombra-suave);
-}
-
-.creador-chip-cantidad {
-  font-size: var(--texto-xs);
-  padding: 0.1rem 0.45rem;
-  border-radius: var(--radio-pildora);
-  background-color: rgba(214, 51, 108, 0.12);
-  color: var(--color-acento);
-  font-weight: 600;
-}
-
-.creador-chip.activo .creador-chip-cantidad {
-  background-color: rgba(255, 255, 255, 0.22);
-  color: var(--color-blanco);
-}
-
-/* Indicador discreto cuando la categoría ya tiene una prenda en el lienzo */
-.creador-chip-marca {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--color-dorado);
-  box-shadow: 0 0 0 2px rgba(212, 175, 119, 0.28);
-}
-
-.creador-chip.activo .creador-chip-marca {
-  background-color: var(--color-blanco);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
-}
-
-/* Cuadrícula de prendas de la categoría activa */
-.creador-catalogo-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
-  gap: var(--espacio-sm);
-}
-
-.creador-prenda-opcion {
-  position: relative;
-  text-align: left;
-  background-color: var(--color-blanco);
-  border: var(--borde-delicado);
-  border-radius: var(--radio-md);
-  padding: 0.65rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  box-shadow: var(--sombra-suave);
-  transition: var(--transicion-base);
-}
-
-.creador-prenda-opcion:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-rosa-medio);
-  box-shadow: var(--sombra-media);
-}
-
-.creador-prenda-opcion.seleccionada {
-  border: 2px solid var(--color-acento);
-  background-color: rgba(251, 213, 224, 0.22);
-  box-shadow: var(--sombra-media);
-}
-
-.creador-prenda-marco {
-  position: relative;
-  height: 120px;
-  border-radius: var(--radio-sm);
-  overflow: hidden;
-  border: 1px solid rgba(244, 166, 189, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.creador-prenda-imagen {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.creador-prenda-icono {
-  font-size: 2.1rem;
-  filter: drop-shadow(0 3px 6px rgba(74, 44, 58, 0.14));
-}
-
-.creador-prenda-badge-elegida {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  background-color: var(--color-acento);
-  color: var(--color-blanco);
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 0.18rem 0.55rem;
-  border-radius: var(--radio-pildora);
-  box-shadow: var(--sombra-suave);
-}
-
-.creador-prenda-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.creador-prenda-nombre {
-  font-family: var(--fuente-titulos);
-  font-size: 0.96rem;
-  font-weight: 600;
-  color: var(--color-texto);
-  line-height: 1.25;
-}
-
-.creador-prenda-detalle {
-  font-size: var(--texto-xs);
-  color: var(--color-texto-suave);
-}
-
-.creador-catalogo-vacio {
-  padding: var(--espacio-lg) var(--espacio-md);
-  text-align: center;
-  border-radius: var(--radio-md);
-  background-color: var(--color-fondo);
-  border: var(--borde-delicado);
-  color: var(--color-texto-suave);
-  font-size: var(--texto-sm);
-}
-
-/* ==========================================================================
-   Panel derecho: Lienzo tipo moodboard y formulario para guardar
-   ========================================================================== */
-
-.creador-lienzo-panel {
-  padding: var(--espacio-md);
-  display: flex;
-  flex-direction: column;
-  gap: var(--espacio-md);
-}
-
 .creador-lienzo-acciones {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   flex-wrap: wrap;
 }
 
-.creador-contador-piezas {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
+.creador-btn-accion {
+  padding: 0.55rem 1.05rem;
   font-size: var(--texto-xs);
-  font-weight: 600;
-  color: var(--color-acento);
-  background-color: var(--color-rosa-suave);
-  padding: 0.3rem 0.8rem;
-  border-radius: var(--radio-pildora);
 }
 
 .creador-btn-limpiar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-size: var(--texto-xs);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-texto-suave);
-  padding: 0.45rem 0.85rem;
+  padding: 0.52rem 0.95rem;
   border-radius: var(--radio-pildora);
-  border: var(--borde-delicado);
-  background-color: var(--color-blanco);
+  border: var(--borde-sutil);
+  background-color: var(--color-fondo);
   transition: var(--transicion-base);
 }
 
 .creador-btn-limpiar:hover {
   color: var(--color-acento);
-  border-color: var(--color-rosa-medio);
+  border-color: var(--color-rosa-empolvado);
   background-color: var(--color-rosa-suave);
 }
 
-/* Superficie del lienzo moodboard */
-.creador-moodboard {
-  position: relative;
-  min-height: 360px;
-  padding: var(--espacio-lg) var(--espacio-md);
-  border-radius: var(--radio-lg);
-  border: 1.5px dashed rgba(214, 51, 108, 0.28);
-  background-color: var(--color-fondo);
-  background-image:
-    radial-gradient(rgba(214, 51, 108, 0.1) 1px, transparent 1px),
-    linear-gradient(145deg, rgba(251, 213, 224, 0.22), rgba(232, 213, 242, 0.18));
-  background-size: 20px 20px, 100% 100%;
-  box-shadow: inset 0 2px 12px rgba(214, 51, 108, 0.06);
+.creador-btn-abrir-movil {
+  display: none;
+}
+
+/* Superficie del lienzo collage */
+.creador-collage {
+  min-height: 380px;
+  padding: 1.5rem;
+  border-radius: var(--radio-md);
+  background: radial-gradient(
+      circle at 20% 20%,
+      rgba(243, 201, 211, 0.38) 0%,
+      transparent 48%
+    ),
+    linear-gradient(155deg, #fff9f8 0%, rgba(252, 234, 240, 0.55) 100%);
+  border: 1.5px dashed rgba(158, 47, 88, 0.22);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.creador-moodboard-grid {
+.creador-collage-grid {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
-  gap: var(--espacio-md);
-  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.15rem;
+  align-items: center;
 }
 
-/* Tarjeta individual sobre el lienzo con inclinación y sombra rosada */
-.moodboard-pieza {
+/* Tarjeta tipo collage sobre el lienzo */
+.collage-card {
   position: relative;
   background-color: var(--color-superficie);
-  border: var(--borde-delicado);
+  border: var(--borde-sutil);
   border-radius: var(--radio-md);
-  padding: 0.75rem 0.75rem 0.85rem;
+  padding: 0.55rem;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  /* Sombra rosada característica de moodboard */
-  box-shadow:
-    0 14px 30px rgba(214, 51, 108, 0.16),
-    0 6px 14px rgba(244, 166, 189, 0.32);
-  transform: rotate(var(--inclinacion-pieza, -1.5deg));
+  gap: 0.5rem;
+  box-shadow: var(--sombra-tarjeta);
+  transform: rotate(var(--angulo-pieza, -1deg));
   transition: var(--transicion-base);
 }
 
-.moodboard-pieza:hover {
+.collage-card:hover {
   transform: rotate(0deg) translateY(-4px);
-  box-shadow:
-    0 18px 36px rgba(214, 51, 108, 0.22),
-    0 8px 18px rgba(244, 166, 189, 0.42);
+  box-shadow: var(--sombra-hover);
   z-index: 2;
 }
 
-/* Ligeras inclinaciones alternadas por categoría para efecto editorial */
-.moodboard-pieza--tops {
-  --inclinacion-pieza: -2.2deg;
+.collage-card--tops {
+  --angulo-pieza: -2deg;
 }
 
-.moodboard-pieza--bottoms {
-  --inclinacion-pieza: 1.8deg;
+.collage-card--bottoms {
+  --angulo-pieza: 1.8deg;
 }
 
-.moodboard-pieza--vestidos {
-  --inclinacion-pieza: -1.4deg;
+.collage-card--vestidos {
+  --angulo-pieza: -1.2deg;
 }
 
-.moodboard-pieza--zapatos {
-  --inclinacion-pieza: 2.3deg;
+.collage-card--zapatos {
+  --angulo-pieza: 2.2deg;
 }
 
-.moodboard-pieza--accesorios {
-  --inclinacion-pieza: -1.8deg;
+.collage-card--accesorios {
+  --angulo-pieza: -1.6deg;
 }
 
-/* Cinta adhesiva decorativa superior */
-.moodboard-pieza-cinta {
+.collage-card-quitar {
   position: absolute;
-  top: -8px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-1.5deg);
-  width: 56px;
-  height: 15px;
-  background-color: rgba(251, 213, 224, 0.88);
-  border: 1px dashed rgba(212, 175, 119, 0.75);
-  border-radius: 5px;
-  z-index: 2;
-}
-
-/* Botón para retirar una prenda específica del lienzo */
-.moodboard-btn-quitar {
-  position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 12px;
+  right: 12px;
   z-index: 3;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: var(--borde-sutil);
+  color: var(--color-acento);
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.25rem 0.55rem;
-  border-radius: var(--radio-pildora);
-  background-color: rgba(255, 251, 247, 0.94);
-  border: var(--borde-delicado);
-  color: var(--color-acento);
-  font-size: 0.72rem;
-  font-weight: 600;
-  box-shadow: var(--sombra-suave);
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(59, 36, 48, 0.12);
   transition: var(--transicion-base);
 }
 
-.moodboard-btn-quitar:hover {
+.collage-card-quitar:hover {
   background-color: var(--color-acento);
-  border-color: var(--color-acento);
   color: var(--color-blanco);
 }
 
-.moodboard-pieza-marco {
+.collage-card-marco {
   position: relative;
-  height: 135px;
+  width: 100%;
+  aspect-ratio: 4 / 5;
   border-radius: var(--radio-sm);
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
-.moodboard-pieza-imagen {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.moodboard-pieza-categoria {
+.collage-card-categoria {
   position: absolute;
   bottom: 8px;
   left: 8px;
-  background-color: rgba(255, 251, 247, 0.92);
+  background-color: rgba(255, 255, 255, 0.92);
   color: var(--color-texto);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  padding: 0.18rem 0.6rem;
+  padding: 0.16rem 0.55rem;
   border-radius: var(--radio-pildora);
-  border: var(--borde-delicado);
 }
 
-.moodboard-pieza-cuerpo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 0 0.15rem;
+.collage-card-cuerpo {
+  padding: 0 0.2rem 0.15rem;
 }
 
-.moodboard-pieza-nombre {
+.collage-card-nombre {
   font-family: var(--fuente-titulos);
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--color-texto);
   line-height: 1.25;
 }
 
-.moodboard-pieza-meta {
-  font-size: var(--texto-xs);
+.collage-card-meta {
+  font-size: 0.72rem;
   color: var(--color-texto-suave);
 }
 
 /* Estado vacío del lienzo */
-.creador-moodboard-vacio {
+.creador-collage-vacio {
   text-align: center;
-  max-width: 40ch;
+  max-width: 36ch;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.55rem;
   color: var(--color-texto-suave);
-  padding: var(--espacio-md);
 }
 
-.creador-moodboard-vacio p {
+.creador-collage-vacio-icono {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background-color: var(--color-superficie);
+  border: var(--borde-rosa);
+  color: var(--color-acento);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--sombra-suave);
+  margin-bottom: 0.2rem;
+}
+
+.creador-collage-vacio h3 {
+  font-size: 1.45rem;
+}
+
+.creador-collage-vacio p {
   font-size: var(--texto-sm);
 }
 
-/* ==========================================================================
-   Formulario para nombrar y guardar el outfit
-   ========================================================================== */
-
+/* Formulario para nombrar y guardar */
 .creador-formulario {
   display: flex;
   flex-direction: column;
-  gap: var(--espacio-sm);
-  padding-top: var(--espacio-sm);
-  border-top: var(--borde-delicado);
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: var(--borde-sutil);
 }
 
 .creador-campo-grupo {
@@ -456,8 +265,8 @@
 
 .creador-fila-guardar {
   display: flex;
-  align-items: stretch;
-  gap: var(--espacio-sm);
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .creador-input {
@@ -466,47 +275,52 @@
   font-family: var(--fuente-texto);
   font-size: var(--texto-sm);
   color: var(--color-texto);
-  background-color: var(--color-blanco);
-  border: var(--borde-delicado);
-  border-radius: var(--radio-sm);
-  padding: 0.72rem 1rem;
+  background-color: var(--color-fondo);
+  border: var(--borde-sutil);
+  border-radius: var(--radio-pildora);
+  padding: 0.78rem 1.15rem;
   transition: var(--transicion-base);
 }
 
 .creador-input::placeholder {
-  color: var(--color-texto-suave);
-  opacity: 0.7;
+  color: var(--color-texto-tenue);
 }
 
 .creador-input:focus {
   outline: none;
-  border-color: var(--color-acento);
-  box-shadow: 0 0 0 3px rgba(214, 51, 108, 0.14);
+  background-color: var(--color-blanco);
+  border-color: var(--color-rosa-vivo);
+  box-shadow: 0 0 0 4px var(--color-acento-suave);
 }
 
-/* Mensajes de validación y confirmación */
 .creador-alerta {
-  padding: 0.85rem 1rem;
-  border-radius: var(--radio-sm);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radio-md);
   font-size: var(--texto-sm);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espacio-sm);
+  gap: 0.75rem;
   flex-wrap: wrap;
 }
 
 .creador-alerta--error {
-  background-color: rgba(214, 51, 108, 0.08);
-  border: 1px solid rgba(214, 51, 108, 0.35);
-  color: var(--color-acento-hover);
+  background-color: rgba(158, 47, 88, 0.08);
+  border: 1px solid rgba(158, 47, 88, 0.28);
+  color: var(--color-acento);
+  font-weight: 500;
 }
 
 .creador-alerta--exito {
-  background: linear-gradient(135deg, rgba(251, 213, 224, 0.45), rgba(232, 213, 242, 0.38));
-  border: var(--borde-dorado);
+  background-color: var(--color-rosa-suave);
+  border: var(--borde-rosa);
   color: var(--color-texto);
-  box-shadow: var(--sombra-suave);
+}
+
+.creador-alerta--exito span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .creador-enlace-favoritos {
@@ -514,11 +328,10 @@
   align-items: center;
   gap: 0.35rem;
   font-weight: 600;
-  font-size: var(--texto-sm);
+  font-size: var(--texto-xs);
   color: var(--color-acento);
-  background-color: var(--color-blanco);
-  border: var(--borde-delicado);
-  padding: 0.45rem 0.95rem;
+  background-color: var(--color-superficie);
+  padding: 0.4rem 0.85rem;
   border-radius: var(--radio-pildora);
   box-shadow: var(--sombra-suave);
   transition: var(--transicion-base);
@@ -526,51 +339,276 @@
 
 .creador-enlace-favoritos:hover {
   background-color: var(--color-acento);
-  border-color: var(--color-acento);
   color: var(--color-blanco);
 }
 
 /* ==========================================================================
-   Adaptación responsiva para tablet y móvil
+   Panel lateral selector de prendas
+   ========================================================================== */
+
+.creador-selector {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky;
+  top: 5.2rem;
+}
+
+.creador-sheet-manija,
+.creador-sheet-cerrar,
+.creador-panel-backdrop {
+  display: none;
+}
+
+.creador-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.creador-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.82rem;
+  border-radius: var(--radio-pildora);
+  background-color: var(--color-fondo);
+  border: var(--borde-sutil);
+  color: var(--color-texto);
+  font-size: var(--texto-xs);
+  font-weight: 500;
+  transition: var(--transicion-base);
+}
+
+.creador-chip:hover {
+  background-color: var(--color-rosa-suave);
+  border-color: var(--color-rosa-empolvado);
+  color: var(--color-acento);
+}
+
+.creador-chip.activo {
+  background-color: var(--color-acento);
+  border-color: var(--color-acento);
+  color: var(--color-blanco);
+  box-shadow: var(--sombra-suave);
+}
+
+.creador-chip-cantidad {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--radio-pildora);
+  background-color: var(--color-rosa-suave);
+  color: var(--color-acento);
+}
+
+.creador-chip.activo .creador-chip-cantidad {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: var(--color-blanco);
+}
+
+.creador-chip-marca {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-rosa-vivo);
+}
+
+.creador-chip.activo .creador-chip-marca {
+  background-color: var(--color-blanco);
+}
+
+.creador-selector-scroll {
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.creador-catalogo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.creador-prenda-opcion {
+  text-align: left;
+  background-color: var(--color-fondo);
+  border: var(--borde-sutil);
+  border-radius: var(--radio-md);
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: var(--transicion-base);
+}
+
+.creador-prenda-opcion:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-rosa-empolvado);
+  box-shadow: var(--sombra-suave);
+}
+
+.creador-prenda-opcion.seleccionada {
+  border: 2px solid var(--color-acento);
+  background-color: var(--color-rosa-suave);
+}
+
+.creador-prenda-marco {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radio-sm);
+  overflow: hidden;
+}
+
+.creador-prenda-badge-elegida {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--color-acento);
+  color: var(--color-blanco);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(59, 36, 48, 0.2);
+}
+
+.creador-prenda-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0 0.15rem;
+}
+
+.creador-prenda-nombre {
+  font-family: var(--fuente-titulos);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--color-texto);
+  line-height: 1.2;
+}
+
+.creador-prenda-detalle {
+  font-size: 0.72rem;
+  color: var(--color-texto-suave);
+}
+
+.creador-catalogo-vacio {
+  padding: 2rem 1rem;
+  text-align: center;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+  background-color: var(--color-fondo);
+  border-radius: var(--radio-md);
+}
+
+/* ==========================================================================
+   Móvil y tablet: panel inferior deslizable (bottom sheet)
    ========================================================================== */
 
 @media (max-width: 960px) {
   .creador-workspace {
     grid-template-columns: 1fr;
   }
+
+  .creador-btn-abrir-movil {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.8rem 1.25rem;
+    border-radius: var(--radio-pildora);
+    background-color: var(--color-rosa-suave);
+    border: var(--borde-rosa);
+    color: var(--color-acento);
+    font-size: var(--texto-sm);
+    font-weight: 600;
+    transition: var(--transicion-base);
+  }
+
+  .creador-btn-abrir-movil:active {
+    transform: scale(0.98);
+  }
+
+  .creador-panel-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background-color: rgba(59, 36, 48, 0.4);
+    backdrop-filter: blur(4px);
+  }
+
+  .creador-selector {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    z-index: 160;
+    border-radius: 24px 24px 0 0;
+    max-height: 80vh;
+    padding: 0.75rem 1.1rem 1.5rem;
+    box-shadow: 0 -16px 40px rgba(59, 36, 48, 0.22);
+    transform: translateY(105%);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .creador-selector.abierto {
+    transform: translateY(0);
+  }
+
+  .creador-sheet-manija {
+    display: block;
+    width: 44px;
+    height: 4px;
+    border-radius: var(--radio-pildora);
+    background-color: var(--color-rosa-empolvado);
+    margin: 0 auto 0.25rem;
+  }
+
+  .creador-sheet-cerrar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+  }
+
+  .creador-selector-scroll {
+    max-height: 46vh;
+  }
 }
 
 @media (max-width: 640px) {
-  .creador-selector,
   .creador-lienzo-panel {
-    padding: var(--espacio-sm);
+    padding: 1rem;
   }
 
-  .creador-lienzo-acciones,
-  .creador-lienzo-acciones .btn-secundario {
-    width: 100%;
+  .creador-collage {
+    padding: 1rem;
+    min-height: 290px;
+  }
+
+  .creador-collage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
   }
 
   .creador-fila-guardar {
     flex-direction: column;
+    align-items: stretch;
   }
 
   .creador-fila-guardar .btn-primario {
     width: 100%;
-  }
-
-  .creador-moodboard {
-    padding: var(--espacio-md) var(--espacio-xs);
-    min-height: 280px;
-  }
-
-  .creador-alerta {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .creador-enlace-favoritos {
-    width: 100%;
-    justify-content: center;
   }
 }

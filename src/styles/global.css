@@ -1,6 +1,6 @@
 /* ==========================================================================
    Estilos Globales - Closet Virtual
-   Base tipográfica, layout editorial tipo moodboard y utilidades comunes
+   Base tipográfica, tarjetas de moda y botones tipo píldora
    ========================================================================== */
 
 *,
@@ -18,11 +18,13 @@ html {
 body {
   font-family: var(--fuente-texto);
   background-color: var(--color-fondo);
-  /* Patrón sutil de puntos editorial tipo tablero de inspiración (moodboard) */
-  background-image: radial-gradient(rgba(214, 51, 108, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
+  /* Halo radial sutil en rosa empolvado para dar profundidad sin perder limpieza */
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(243, 201, 211, 0.42) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(226, 106, 141, 0.12) 0%, transparent 38%);
+  background-attachment: fixed;
   color: var(--color-texto);
-  line-height: 1.6;
+  line-height: 1.55;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
@@ -37,6 +39,14 @@ button {
   cursor: pointer;
   border: none;
   background: none;
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
 }
 
 img {
@@ -62,20 +72,20 @@ img {
 /* Tipografía editorial compartida */
 .titulo-editorial {
   font-family: var(--fuente-titulos);
-  font-weight: 700;
-  color: var(--color-texto);
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-}
-
-.detalle-script {
-  font-family: var(--fuente-detalles);
-  color: var(--color-acento);
-  font-size: 1.5rem;
   font-weight: 600;
+  color: var(--color-texto);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
 }
 
-/* Botones reutilizables */
+.titulo-cursiva {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--color-acento);
+}
+
+/* Botones reutilizables en forma de píldora */
 .btn-primario {
   display: inline-flex;
   align-items: center;
@@ -83,18 +93,27 @@ img {
   gap: 0.5rem;
   background-color: var(--color-acento);
   color: var(--color-blanco);
-  font-weight: 500;
+  font-weight: 600;
   font-size: var(--texto-sm);
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radio-sm);
-  box-shadow: var(--sombra-suave);
+  padding: 0.78rem 1.55rem;
+  border-radius: var(--radio-pildora);
+  box-shadow: var(--sombra-boton);
   transition: var(--transicion-base);
 }
 
-.btn-primario:hover {
+.btn-primario:hover:not(:disabled) {
   background-color: var(--color-acento-hover);
   transform: translateY(-2px);
-  box-shadow: var(--sombra-media);
+  box-shadow: var(--sombra-boton-hover);
+}
+
+.btn-primario:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-primario:disabled {
+  opacity: 0.72;
+  cursor: default;
 }
 
 .btn-secundario {
@@ -103,50 +122,60 @@ img {
   justify-content: center;
   gap: 0.5rem;
   background-color: var(--color-superficie);
-  color: var(--color-texto);
-  border: var(--borde-delicado);
-  font-weight: 500;
+  color: var(--color-acento);
+  border: 1.5px solid var(--color-rosa-empolvado);
+  font-weight: 600;
   font-size: var(--texto-sm);
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radio-sm);
+  padding: 0.74rem 1.45rem;
+  border-radius: var(--radio-pildora);
   box-shadow: var(--sombra-suave);
   transition: var(--transicion-base);
 }
 
-.btn-secundario:hover {
+.btn-secundario:hover:not(:disabled) {
   background-color: var(--color-rosa-suave);
-  border-color: var(--color-rosa-medio);
+  border-color: var(--color-rosa-vivo);
   transform: translateY(-2px);
+  box-shadow: var(--sombra-tarjeta);
 }
 
-/* Encabezado estándar de cada sección */
+.btn-secundario:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Encabezado estándar de cada vista */
 .encabezado-seccion {
-  text-align: center;
-  max-width: 680px;
-  margin: 0 auto var(--espacio-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin-bottom: var(--espacio-lg);
 }
 
 .encabezado-seccion h1 {
   font-family: var(--fuente-titulos);
-  font-size: clamp(1.9rem, 4vw, 2.75rem);
-  margin-bottom: 0.5rem;
+  font-weight: 600;
+  font-size: clamp(2rem, 4.2vw, 2.85rem);
+  color: var(--color-texto);
+  line-height: 1.12;
 }
 
 .encabezado-seccion p {
   color: var(--color-texto-suave);
   font-size: var(--texto-base);
+  max-width: 52ch;
 }
 
-/* Tarjeta editorial base */
+/* Tarjeta base blanca con bordes de 20px y sombra difusa */
 .tarjeta-editorial {
   background-color: var(--color-superficie);
-  border: var(--borde-delicado);
-  border-radius: var(--radio-lg);
-  box-shadow: var(--sombra-moodboard);
+  border: var(--borde-sutil);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra-tarjeta);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .app-main {
-    padding: var(--espacio-md) 1rem var(--espacio-lg);
+    padding: var(--espacio-md) 1rem calc(5.75rem + env(safe-area-inset-bottom, 0px));
   }
 }

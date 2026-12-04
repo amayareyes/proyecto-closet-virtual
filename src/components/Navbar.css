@@ -1,37 +1,39 @@
 /* ==========================================================================
    Estilos del componente Navbar
+   Barra superior elegante en escritorio y barra fija inferior en móvil
    ========================================================================== */
 
 .navbar-contenedor {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(255, 251, 247, 0.92);
-  backdrop-filter: blur(10px);
-  border-bottom: var(--borde-delicado);
-  box-shadow: 0 4px 18px rgba(214, 51, 108, 0.06);
+  background-color: rgba(255, 247, 245, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: var(--borde-sutil);
 }
 
 .navbar-barra {
   max-width: var(--ancho-maximo);
   margin: 0 auto;
-  padding: 0.9rem var(--espacio-md);
+  padding: 0.85rem var(--espacio-md);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--espacio-md);
-  position: relative;
 }
 
-/* Logotipo */
+/* Logotipo: único elemento tipográfico en Dancing Script */
 .navbar-logo {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  font-family: var(--fuente-titulos);
-  font-size: 1.45rem;
-  font-weight: 700;
   color: var(--color-texto);
+  transition: var(--transicion-base);
+}
+
+.navbar-logo:hover {
+  opacity: 0.88;
 }
 
 .navbar-logo-icono {
@@ -41,126 +43,172 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-lila));
+  background: linear-gradient(135deg, var(--color-rosa-empolvado), var(--color-rosa-suave));
   color: var(--color-acento);
-  font-size: 1rem;
-  border: var(--borde-dorado);
+  border: 1px solid rgba(158, 47, 88, 0.18);
+  box-shadow: var(--sombra-suave);
 }
 
-.navbar-logo-acento {
-  font-family: var(--fuente-detalles);
-  font-size: 1.75rem;
+.navbar-logo-texto {
+  font-family: var(--fuente-logo);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1;
   color: var(--color-acento);
-  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
-/* Enlaces de escritorio */
+/* Enlaces centrales de escritorio con subrayado animado */
 .navbar-enlaces {
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 1.75rem;
 }
 
 .navbar-enlace {
+  position: relative;
   display: inline-block;
-  padding: 0.5rem 0.95rem;
-  border-radius: var(--radio-pildora);
+  padding: 0.35rem 0.1rem;
   font-size: var(--texto-sm);
   font-weight: 500;
-  color: var(--color-texto);
-  transition: var(--transicion-base);
+  color: var(--color-texto-suave);
+  transition: color 0.25s ease;
+}
+
+.navbar-enlace::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: var(--radio-pildora);
+  background: linear-gradient(90deg, var(--color-acento), var(--color-rosa-vivo));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .navbar-enlace:hover {
-  background-color: var(--color-rosa-suave);
-  color: var(--color-acento);
+  color: var(--color-texto);
+}
+
+.navbar-enlace:hover::after,
+.navbar-enlace.activo::after {
+  transform: scaleX(1);
 }
 
 .navbar-enlace.activo {
+  color: var(--color-acento);
+  font-weight: 600;
+}
+
+/* Botón destacado "+ Agregar" en píldora frambuesa */
+.navbar-btn-agregar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.58rem 1.2rem;
+  border-radius: var(--radio-pildora);
   background-color: var(--color-acento);
   color: var(--color-blanco);
-  box-shadow: var(--sombra-suave);
-}
-
-/* Botón hamburguesa (oculto en escritorio) */
-.navbar-hamburguesa {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 42px;
-  height: 42px;
-  padding: 8px;
-  border-radius: var(--radio-sm);
-  border: var(--borde-delicado);
-  background-color: var(--color-superficie);
-}
-
-.navbar-hamburguesa span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  background-color: var(--color-texto);
-  border-radius: 4px;
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  box-shadow: var(--sombra-boton);
   transition: var(--transicion-base);
 }
 
-.navbar-hamburguesa.abierto span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+.navbar-btn-agregar:hover {
+  background-color: var(--color-acento-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-boton-hover);
 }
 
-.navbar-hamburguesa.abierto span:nth-child(2) {
-  opacity: 0;
+.navbar-btn-agregar:active {
+  transform: scale(0.96);
 }
 
-.navbar-hamburguesa.abierto span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+/* Barra inferior fija oculta en escritorio */
+.navbar-movil-inferior {
+  display: none;
 }
 
-/* Adaptación responsiva para tablet y móvil */
-@media (max-width: 860px) {
-  .navbar-hamburguesa {
-    display: flex;
-  }
-
-  .navbar-enlaces {
-    display: none;
-    position: absolute;
-    top: calc(100% + 8px);
-    left: var(--espacio-md);
-    right: var(--espacio-md);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.4rem;
-    padding: var(--espacio-md);
-    background-color: var(--color-superficie);
-    border: var(--borde-delicado);
-    border-radius: var(--radio-lg);
-    box-shadow: var(--sombra-moodboard);
-  }
-
-  .navbar-enlaces.visible {
-    display: flex;
-  }
-
-  .navbar-enlace {
-    text-align: center;
-    padding: 0.75rem 1rem;
-    border-radius: var(--radio-sm);
-  }
-}
-
-@media (max-width: 400px) {
+/* Adaptación para móvil: se ocultan enlaces superiores y aparece barra inferior fija */
+@media (max-width: 768px) {
   .navbar-barra {
-    padding: 0.75rem 1rem;
+    padding: 0.72rem 1rem;
+    justify-content: center;
   }
 
-  .navbar-logo {
-    font-size: 1.25rem;
+  .navbar-enlaces,
+  .navbar-btn-agregar {
+    display: none;
   }
 
-  .navbar-logo-acento {
-    font-size: 1.5rem;
+  .navbar-movil-inferior {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 120;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    padding: 0.45rem 0.35rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: var(--borde-sutil);
+    box-shadow: 0 -8px 28px rgba(59, 36, 48, 0.08);
+  }
+
+  .navbar-movil-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.18rem;
+    padding: 0.3rem 0.2rem;
+    color: var(--color-texto-suave);
+    font-size: 0.68rem;
+    font-weight: 500;
+    transition: var(--transicion-base);
+  }
+
+  .navbar-movil-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 28px;
+    border-radius: var(--radio-pildora);
+    transition: var(--transicion-base);
+  }
+
+  .navbar-movil-item.activo {
+    color: var(--color-acento);
+    font-weight: 600;
+  }
+
+  .navbar-movil-item.activo:not(.destacado) .navbar-movil-icono {
+    background-color: var(--color-rosa-suave);
+  }
+
+  /* Botón central "+ Agregar" resaltado en la barra inferior */
+  .navbar-movil-item.destacado .navbar-movil-icono {
+    width: 40px;
+    height: 32px;
+    background-color: var(--color-acento);
+    color: var(--color-blanco);
+    box-shadow: var(--sombra-boton);
+  }
+
+  .navbar-movil-item.destacado.activo {
+    color: var(--color-acento);
+  }
+
+  .navbar-movil-item:active {
+    transform: scale(0.93);
   }
 }

@@ -1,26 +1,27 @@
 /* ==========================================================================
    Sistema de Diseño - Closet Virtual
-   Variables CSS globales (tokens) para colores, tipografía, bordes y sombras
+   Variables CSS globales (tokens) para paleta rosa elegante, tipografía y profundidad
    ========================================================================== */
 
 :root {
-  /* Paleta de colores principal */
-  --color-fondo: #FFF5F7;
-  --color-superficie: #FFFBF7;
-  --color-rosa-suave: #FBD5E0;
-  --color-rosa-medio: #F4A6BD;
-  --color-acento: #D6336C;
-  --color-acento-hover: #B82559;
-  --color-lila: #E8D5F2;
-  --color-dorado: #D4AF77;
-  --color-texto: #4A2C3A;
-  --color-texto-suave: #7D5A6B;
+  /* Paleta principal */
+  --color-fondo: #FFF7F5;
+  --color-superficie: #FFFFFF;
+  --color-rosa-empolvado: #F3C9D3;
+  --color-rosa-suave: #FCEAF0;
+  --color-rosa-vivo: #E26A8D;
+  --color-acento: #9E2F58;
+  --color-acento-hover: #822246;
+  --color-acento-suave: rgba(158, 47, 88, 0.1);
+  --color-texto: #3B2430;
+  --color-texto-suave: #6F4E5E;
+  --color-texto-tenue: #957585;
   --color-blanco: #FFFFFF;
 
-  /* Tipografías de Google Fonts */
-  --fuente-titulos: 'Playfair Display', Georgia, serif;
-  --fuente-texto: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-  --fuente-detalles: 'Dancing Script', cursive;
+  /* Tipografías */
+  --fuente-titulos: 'Cormorant Garamond', Georgia, serif;
+  --fuente-texto: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --fuente-logo: 'Dancing Script', cursive;
 
   /* Escala tipográfica */
   --texto-xs: 0.75rem;
@@ -28,23 +29,26 @@
   --texto-base: 1rem;
   --texto-lg: 1.125rem;
   --texto-xl: 1.375rem;
-  --texto-2xl: 1.875rem;
-  --texto-3xl: 2.5rem;
+  --texto-2xl: 1.9rem;
+  --texto-3xl: 2.65rem;
 
-  /* Bordes redondeados (entre 16 px y 24 px según guía de diseño) */
-  --radio-sm: 16px;
-  --radio-md: 20px;
-  --radio-lg: 24px;
+  /* Bordes redondeados */
+  --radio-sm: 12px;
+  --radio-md: 16px;
+  --radio-tarjeta: 20px;
   --radio-pildora: 9999px;
 
-  /* Sombras suaves en tonos rosados */
-  --sombra-suave: 0 6px 20px rgba(214, 51, 108, 0.08);
-  --sombra-media: 0 12px 30px rgba(214, 51, 108, 0.14);
-  --sombra-moodboard: 0 14px 36px rgba(74, 44, 58, 0.08), 0 4px 12px rgba(244, 166, 189, 0.25);
+  /* Sombras suaves, difusas y con profundidad */
+  --sombra-suave: 0 4px 16px rgba(59, 36, 48, 0.05), 0 2px 6px rgba(158, 47, 88, 0.05);
+  --sombra-tarjeta: 0 10px 30px rgba(59, 36, 48, 0.07), 0 2px 10px rgba(226, 106, 141, 0.08);
+  --sombra-hover: 0 16px 40px rgba(59, 36, 48, 0.11), 0 6px 16px rgba(158, 47, 88, 0.12);
+  --sombra-boton: 0 6px 18px rgba(158, 47, 88, 0.24);
+  --sombra-boton-hover: 0 10px 24px rgba(158, 47, 88, 0.34);
 
-  /* Bordes delicados */
-  --borde-delicado: 1px solid rgba(244, 166, 189, 0.45);
-  --borde-dorado: 1px solid rgba(212, 175, 119, 0.55);
+  /* Bordes definidos para evitar efecto lavado */
+  --borde-sutil: 1px solid rgba(59, 36, 48, 0.08);
+  --borde-rosa: 1px solid rgba(226, 106, 141, 0.32);
+  --borde-acento: 1px solid rgba(158, 47, 88, 0.28);
 
   /* Espaciado */
   --espacio-xs: 0.5rem;
@@ -54,8 +58,8 @@
   --espacio-xl: 3rem;
 
   /* Ancho máximo del contenedor principal */
-  --ancho-maximo: 1200px;
+  --ancho-maximo: 1220px;
 
-  /* Transiciones suaves */
-  --transicion-base: all 0.25s ease;
+  /* Transiciones suaves de 0.25s */
+  --transicion-base: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }

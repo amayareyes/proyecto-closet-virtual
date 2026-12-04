@@ -1,84 +1,53 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  Bookmark,
+  Check,
+  Heart,
+  Layers,
+  Plus,
+  RefreshCw,
+  Shirt,
+  Sparkles,
+  Tag,
+} from 'lucide-react';
 import { useCloset } from '../context/ClosetContext';
-import TarjetaPrenda from '../components/TarjetaPrenda';
+import PrendaVisual, { ETIQUETAS_CATEGORIA } from '../components/PrendaVisual';
 import './Inicio.css';
 
-// Configuración de las tarjetas de acceso rápido a los módulos de la aplicación
+// Accesos rápidos a las secciones principales de la app
 const ACCESOS_RAPIDOS = [
   {
     ruta: '/closet',
-    titulo: 'Mi Clóset',
-    detalle: 'Guardarropa',
-    descripcion: 'Explore todas sus prendas organizadas por categoría en formato moodboard.',
-    tipoIcono: 'closet',
+    titulo: 'Tu clóset',
+    descripcion: 'Explora tus prendas y filtra por categoría.',
+    icono: Shirt,
   },
   {
     ruta: '/agregar',
-    titulo: 'Agregar Prenda',
-    detalle: 'Nuevo registro',
-    descripcion: 'Incorpore nuevas piezas a su colección personal de manera ordenada.',
-    tipoIcono: 'agregar',
+    titulo: 'Agregar prenda',
+    descripcion: 'Suma nuevas piezas a tu colección.',
+    icono: Plus,
   },
   {
     ruta: '/outfits',
-    titulo: 'Creador de Outfits',
-    detalle: 'Combinaciones',
-    descripcion: 'Diseñe conjuntos personalizados combinando sus prendas predilectas.',
-    tipoIcono: 'outfits',
+    titulo: 'Crear outfit',
+    descripcion: 'Arma combinaciones nuevas en tu tablero.',
+    icono: Layers,
   },
   {
     ruta: '/favoritos',
-    titulo: 'Favoritos',
-    detalle: 'Colección guardada',
-    descripcion: 'Consulte los outfits que ha seleccionado y conservado como predilectos.',
-    tipoIcono: 'favoritos',
+    titulo: 'Tus favoritos',
+    descripcion: 'Vuelve a los looks que ya guardaste.',
+    icono: Heart,
   },
 ];
 
 /**
- * Renderiza un ícono vectorial minimalista acorde con cada sección de acceso rápido.
- * @param {Object} props - Propiedades del componente.
- * @param {string} props.tipo - Identificador del ícono solicitado.
- */
-function IconoAcceso({ tipo }) {
-  switch (tipo) {
-    case 'closet':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 6a2 2 0 1 0-2-2c0 1.2 2 2 2 3.5V9" />
-          <path d="M12 9 3.8 14.2a1.4 1.4 0 0 0 .8 2.6h14.8a1.4 1.4 0 0 0 .8-2.6L12 9Z" />
-        </svg>
-      );
-    case 'agregar':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 8v8" />
-          <path d="M8 12h8" />
-        </svg>
-      );
-    case 'outfits':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="m12 3 1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3Z" />
-          <path d="M19 16l.8 2 .2.2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z" />
-        </svg>
-      );
-    case 'favoritos':
-    default:
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 20.5s-7.5-4.7-9.2-9.2C1.6 8 3.8 4.8 7.2 4.8c2 0 3.7 1 4.8 2.5 1.1-1.5 2.8-2.5 4.8-2.5 3.4 0 5.6 3.2 4.4 6.5-1.7 4.5-9.2 9.2-9.2 9.2Z" />
-        </svg>
-      );
-  }
-}
-
-/**
  * Elige un elemento aleatorio de un arreglo dado.
  * @param {Array} lista - Arreglo de prendas candidatas.
- * @returns {*|null} Elemento seleccionado o null si la lista está vacía.
+ * @returns {*|null} Elemento seleccionado o null si está vacía.
  */
 function elegirAleatorio(lista) {
   if (!lista || lista.length === 0) return null;
@@ -88,7 +57,6 @@ function elegirAleatorio(lista) {
 
 /**
  * Construye una combinación aleatoria coherente a partir de las prendas disponibles.
- * Alterna entre conjunto (top + bottom) o vestido, añadiendo zapatos y accesorios si existen.
  * @param {Array} prendas - Inventario actual de prendas.
  * @returns {Array} Arreglo con las prendas seleccionadas para el outfit.
  */
@@ -124,7 +92,6 @@ function generarCombinacionAleatoria(prendas) {
   if (calzado) seleccion.push(calzado);
   if (accesorio) seleccion.push(accesorio);
 
-  // Respaldo si las categorías estaban incompletas: tomar prendas aleatorias distintas
   if (seleccion.length === 0) {
     const mezcladas = [...prendas].sort(() => Math.random() - 0.5);
     return mezcladas.slice(0, Math.min(3, mezcladas.length));
@@ -134,9 +101,9 @@ function generarCombinacionAleatoria(prendas) {
 }
 
 /**
- * Genera una firma ordenada de identificadores para comparar dos combinaciones.
- * @param {Array} combinacion - Arreglo de prendas del outfit.
- * @returns {string} Cadena representativa de los IDs seleccionados.
+ * Genera una firma ordenada de identificadores para evitar repetir el mismo look.
+ * @param {Array} combinacion - Prendas del outfit.
+ * @returns {string} Firma única de los IDs.
  */
 function obtenerFirmaOutfit(combinacion) {
   return combinacion
@@ -146,18 +113,45 @@ function obtenerFirmaOutfit(combinacion) {
 }
 
 /**
- * Página de inicio: bienvenida editorial con titular en Playfair Display,
- * módulo "Outfit del día" y tarjetas de acceso rápido con íconos y hover suave.
+ * Calcula la categoría con mayor cantidad de prendas en el inventario.
+ * @param {Array} prendas - Inventario actual de prendas.
+ * @returns {{ etiqueta: string, total: number }} Categoría líder y conteo.
+ */
+function obtenerCategoriaDominante(prendas) {
+  if (!prendas || prendas.length === 0) {
+    return { etiqueta: 'Sin prendas', total: 0 };
+  }
+
+  const conteos = {};
+  for (const prenda of prendas) {
+    conteos[prenda.categoria] = (conteos[prenda.categoria] || 0) + 1;
+  }
+
+  const [categoriaTop, totalTop] = Object.entries(conteos).sort(
+    (a, b) => b[1] - a[1]
+  )[0];
+
+  return {
+    etiqueta: ETIQUETAS_CATEGORIA[categoriaTop] || categoriaTop,
+    total: totalTop,
+  };
+}
+
+/**
+ * Página Inicio: saludo cercano, tarjeta protagonista "Outfit del día" con collage
+ * sobrepuesto, fila de estadísticas y accesos rápidos con íconos SVG.
  */
 function Inicio() {
-  const { prendas, guardarOutfit, alternarFavorito } = useCloset();
+  const { prendas, outfits, guardarOutfit, alternarFavorito } = useCloset();
   const [outfitDelDia, setOutfitDelDia] = useState([]);
   const [outfitGuardadoId, setOutfitGuardadoId] = useState(null);
 
-  /**
-   * Genera un nuevo outfit procurando que sea distinto al mostrado actualmente
-   * cuando existan combinaciones alternativas disponibles.
-   */
+  const categoriaDominante = useMemo(
+    () => obtenerCategoriaDominante(prendas),
+    [prendas]
+  );
+
+  // Genera un outfit nuevo procurando que cambie respecto al actual
   const generarNuevoOutfit = useCallback(() => {
     setOutfitDelDia((anterior) => {
       const firmaAnterior = obtenerFirmaOutfit(anterior);
@@ -179,15 +173,13 @@ function Inicio() {
     generarNuevoOutfit();
   }, [generarNuevoOutfit]);
 
-  /**
-   * Almacena el outfit sugerido actual en el historial y lo marca como favorito.
-   */
+  // Guarda el outfit actual en el historial y lo marca como favorito
   const manejarGuardarEnFavoritos = () => {
     if (outfitDelDia.length === 0 || outfitGuardadoId) return;
 
     const nuevoOutfit = guardarOutfit({
       nombre: `Outfit del día (${new Date().toLocaleDateString('es-MX')})`,
-      ocasion: outfitDelDia[0]?.ocasion || 'Inspiración diaria',
+      ocasion: outfitDelDia[0]?.ocasion || 'Diario',
       prendas: outfitDelDia,
     });
     alternarFavorito(nuevoOutfit.id);
@@ -196,62 +188,70 @@ function Inicio() {
 
   return (
     <div className="inicio-pagina">
-      {/* Sección de bienvenida con titular principal en Playfair Display */}
-      <section className="inicio-hero tarjeta-editorial" aria-labelledby="inicio-titulo-principal">
-        <span className="inicio-etiqueta">Edición Personal de Estilo</span>
-        <h1 id="inicio-titulo-principal" className="titulo-editorial inicio-titulo">
-          Bienvenido a su <span className="inicio-titulo-enfasis">Closet Virtual</span>
+      {/* Saludo principal */}
+      <header className="inicio-saludo">
+        <h1 className="titulo-editorial inicio-titulo">
+          ¿Qué te pones <span className="titulo-cursiva">hoy</span>?
         </h1>
-        <p className="detalle-script inicio-lema">
-          Inspiración diaria para su guardarropa
-        </p>
         <p className="inicio-subtitulo">
-          Organice sus prendas como un tablero editorial, descubra combinaciones armónicas
-          y conserve sus conjuntos predilectos en un solo lugar.
+          Inspírate con tu propio clóset y arma combinaciones en segundos.
         </p>
-        <div className="inicio-acciones-hero">
-          <Link to="/closet" className="btn-primario">
-            Explorar Mi Clóset
-          </Link>
-          <Link to="/favoritos" className="btn-secundario">
-            Ver Outfits Favoritos
-          </Link>
-        </div>
-      </section>
+      </header>
 
-      {/* Sección Outfit del día */}
-      <section className="inicio-outfit-dia tarjeta-editorial" aria-labelledby="titulo-outfit-dia">
-        <div className="outfit-dia-cabecera">
-          <div className="outfit-dia-titulos">
-            <span className="detalle-script">Sugerencia editorial</span>
-            <h2 id="titulo-outfit-dia" className="titulo-editorial">
-              Outfit del día
+      {/* Tarjeta protagonista: Outfit del día con collage sobrepuesto */}
+      <section
+        className="inicio-outfit-dia tarjeta-editorial"
+        aria-labelledby="titulo-outfit-dia"
+      >
+        <div className="outfit-dia-collage" aria-label="Collage del outfit sugerido">
+          {outfitDelDia.slice(0, 4).map((prenda, indice) => (
+            <div
+              key={prenda.id}
+              className={`collage-pieza collage-pieza--${indice}`}
+              title={prenda.nombre}
+            >
+              <PrendaVisual prenda={prenda} iconoSize={28} />
+              <span className="collage-pieza-etiqueta">
+                {ETIQUETAS_CATEGORIA[prenda.categoria] || prenda.categoria}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div className="outfit-dia-contenido">
+          <div className="outfit-dia-cabecera">
+            <span className="outfit-dia-kicker">
+              <Sparkles size={14} strokeWidth={2} aria-hidden="true" />
+              <span>Outfit del día</span>
+            </span>
+            <h2 id="titulo-outfit-dia" className="titulo-editorial outfit-dia-titulo">
+              Tu look sugerido
             </h2>
-            <p className="outfit-dia-descripcion">
-              Combinación generada aleatoriamente con las prendas disponibles en su clóset.
-            </p>
           </div>
+
+          {/* Listado limpio de las prendas incluidas en el collage */}
+          <ul className="outfit-dia-lista">
+            {outfitDelDia.map((prenda) => (
+              <li key={prenda.id} className="outfit-dia-item">
+                <span className="outfit-dia-punto" aria-hidden="true" />
+                <div>
+                  <span className="outfit-dia-nombre">{prenda.nombre}</span>
+                  <span className="outfit-dia-meta">
+                    {prenda.color} · {prenda.ocasion}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
 
           <div className="outfit-dia-botones">
             <button
               type="button"
-              className="btn-secundario btn-generar-outfit"
+              className="btn-secundario btn-otro-outfit"
               onClick={generarNuevoOutfit}
             >
-              <svg
-                className="icono-btn-rotar"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-                <polyline points="21 3 21 9 15 9" />
-              </svg>
-              Generar otro outfit
+              <RefreshCw size={16} strokeWidth={2} className="icono-rotar" aria-hidden="true" />
+              <span>Otro outfit</span>
             </button>
 
             <button
@@ -260,53 +260,94 @@ function Inicio() {
               onClick={manejarGuardarEnFavoritos}
               disabled={Boolean(outfitGuardadoId) || outfitDelDia.length === 0}
             >
-              {outfitGuardadoId ? '✓ Guardado en Favoritos' : '♥ Guardar en Favoritos'}
+              {outfitGuardadoId ? (
+                <>
+                  <Check size={16} strokeWidth={2.2} aria-hidden="true" />
+                  <span>Guardado</span>
+                </>
+              ) : (
+                <>
+                  <Heart size={16} strokeWidth={2} aria-hidden="true" />
+                  <span>Guardar</span>
+                </>
+              )}
             </button>
           </div>
         </div>
-
-        {/* Barra de resumen de piezas del conjunto sugerido */}
-        {outfitDelDia.length > 0 && (
-          <div className="outfit-dia-resumen">
-            <span className="outfit-dia-pill">
-              {outfitDelDia.length}{' '}
-              {outfitDelDia.length === 1 ? 'prenda seleccionada' : 'prendas seleccionadas'}
-            </span>
-          </div>
-        )}
-
-        <div className="outfit-dia-grid">
-          {outfitDelDia.map((prenda) => (
-            <TarjetaPrenda key={prenda.id} prenda={prenda} compacta />
-          ))}
-        </div>
       </section>
 
-      {/* Sección de accesos rápidos a los demás módulos */}
+      {/* Fila de estadísticas */}
+      <section className="inicio-estadisticas" aria-label="Resumen de tu clóset">
+        <article className="estadistica-tarjeta tarjeta-editorial">
+          <span className="estadistica-icono" aria-hidden="true">
+            <Shirt size={20} strokeWidth={1.8} />
+          </span>
+          <div className="estadistica-datos">
+            <span className="titulo-editorial estadistica-valor">{prendas.length}</span>
+            <span className="estadistica-etiqueta">
+              {prendas.length === 1 ? 'Prenda en tu clóset' : 'Prendas en tu clóset'}
+            </span>
+          </div>
+        </article>
+
+        <article className="estadistica-tarjeta tarjeta-editorial">
+          <span className="estadistica-icono" aria-hidden="true">
+            <Bookmark size={20} strokeWidth={1.8} />
+          </span>
+          <div className="estadistica-datos">
+            <span className="titulo-editorial estadistica-valor">{outfits.length}</span>
+            <span className="estadistica-etiqueta">
+              {outfits.length === 1 ? 'Outfit guardado' : 'Outfits guardados'}
+            </span>
+          </div>
+        </article>
+
+        <article className="estadistica-tarjeta tarjeta-editorial">
+          <span className="estadistica-icono" aria-hidden="true">
+            <Tag size={20} strokeWidth={1.8} />
+          </span>
+          <div className="estadistica-datos">
+            <span className="titulo-editorial estadistica-valor estadistica-valor--texto">
+              {categoriaDominante.etiqueta}
+            </span>
+            <span className="estadistica-etiqueta">
+              Categoría top ({categoriaDominante.total})
+            </span>
+          </div>
+        </article>
+      </section>
+
+      {/* Accesos rápidos con íconos */}
       <section className="inicio-accesos" aria-labelledby="titulo-accesos">
-        <div className="accesos-cabecera">
-          <h2 id="titulo-accesos" className="titulo-editorial">
-            Accesos rápidos
-          </h2>
-          <p>Diríjase directamente a cada módulo de su organizador.</p>
-        </div>
+        <h2 id="titulo-accesos" className="titulo-editorial accesos-titulo">
+          Accesos rápidos
+        </h2>
 
         <div className="accesos-grid">
-          {ACCESOS_RAPIDOS.map((acceso) => (
-            <Link key={acceso.ruta} to={acceso.ruta} className="acceso-tarjeta tarjeta-editorial">
-              <div className="acceso-superior">
-                <span className="acceso-icono" aria-hidden="true">
-                  <IconoAcceso tipo={acceso.tipoIcono} />
-                </span>
-                <span className="acceso-badge">{acceso.detalle}</span>
-              </div>
-              <h3 className="titulo-editorial acceso-titulo">{acceso.titulo}</h3>
-              <p className="acceso-descripcion">{acceso.descripcion}</p>
-              <span className="acceso-enlace">
-                Ingresar <span className="acceso-flecha" aria-hidden="true">→</span>
-              </span>
-            </Link>
-          ))}
+          {ACCESOS_RAPIDOS.map((acceso) => {
+            const Icono = acceso.icono;
+            return (
+              <Link
+                key={acceso.ruta}
+                to={acceso.ruta}
+                className="acceso-tarjeta tarjeta-editorial"
+              >
+                <div className="acceso-superior">
+                  <span className="acceso-icono" aria-hidden="true">
+                    <Icono size={20} strokeWidth={1.85} />
+                  </span>
+                  <ArrowRight
+                    size={17}
+                    strokeWidth={1.9}
+                    className="acceso-flecha"
+                    aria-hidden="true"
+                  />
+                </div>
+                <h3 className="titulo-editorial acceso-titulo">{acceso.titulo}</h3>
+                <p className="acceso-descripcion">{acceso.descripcion}</p>
+              </Link>
+            );
+          })}
         </div>
       </section>
     </div>
