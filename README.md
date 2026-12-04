@@ -9,10 +9,10 @@ Closet Virtual es una aplicación web que funciona como un clóset digital. Perm
 Con frecuencia olvidamos las prendas que tenemos y dedicamos mucho tiempo a decidir qué ponernos. Closet Virtual centraliza el guardarropa en un solo lugar y facilita la creación de combinaciones.
 
 ## Integrantes
-| Nombre | Rol |
-|---|---|
-| Amaya Itzel Reyes Nuñez | Líder técnico y Frontend |
-| Sofia Abigail Aranda Diaz | Funcionalidad y Documentación |
+| Nombre | Rol | Responsabilidades |
+|---|---|---|
+| Amaya Itzel Reyes Nuñez | Líder técnico y Frontend | Estructura base del proyecto, navegación, pantallas de Inicio, Mi Clóset y Favoritos, y estilos generales |
+| Sofia Abigail Aranda Diaz | Funcionalidad y Documentación | Catálogo de prendas de ejemplo, formulario de registro de prendas, creador de outfits, diagrama de pantallas, README, guion del video y PDF final |
 
 **Materia:** Desarrollo de Aplicaciones Web en la Nube y Móviles
 **Profesor:** Zeus Emanuel Gutiérrez Cobian
