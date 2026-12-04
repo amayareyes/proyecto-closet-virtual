@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Estilos de la página MiCloset
+   ========================================================================== */
+
+.closet-pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-md);
+}
+
+.closet-filtros {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.closet-filtro-btn {
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--radio-pildora);
+  background-color: var(--color-superficie);
+  border: var(--borde-delicado);
+  color: var(--color-texto);
+  font-size: var(--texto-sm);
+  font-weight: 500;
+  box-shadow: var(--sombra-suave);
+  transition: var(--transicion-base);
+}
+
+.closet-filtro-btn:hover {
+  background-color: var(--color-rosa-suave);
+  border-color: var(--color-rosa-medio);
+}
+
+.closet-filtro-btn.activo {
+  background-color: var(--color-acento);
+  border-color: var(--color-acento);
+  color: var(--color-blanco);
+}
+
+.closet-contador {
+  text-align: center;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+/* Cuadrícula tipo moodboard */
+.closet-moodboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--espacio-lg);
+  margin-top: var(--espacio-xs);
+}
+
+.closet-vacio {
+  text-align: center;
+  padding: var(--espacio-xl) var(--espacio-md);
+  color: var(--color-texto-suave);
+}

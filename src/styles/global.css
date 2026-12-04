@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Estilos Globales - Closet Virtual
+   Base tipográfica, layout editorial tipo moodboard y utilidades comunes
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fuente-texto);
+  background-color: var(--color-fondo);
+  /* Patrón sutil de puntos editorial tipo tablero de inspiración (moodboard) */
+  background-image: radial-gradient(rgba(214, 51, 108, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--color-texto);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--fuente-texto);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Estructura principal de la aplicación */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: var(--espacio-lg) var(--espacio-md) var(--espacio-xl);
+}
+
+/* Tipografía editorial compartida */
+.titulo-editorial {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  color: var(--color-texto);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.detalle-script {
+  font-family: var(--fuente-detalles);
+  color: var(--color-acento);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Botones reutilizables */
+.btn-primario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-acento);
+  color: var(--color-blanco);
+  font-weight: 500;
+  font-size: var(--texto-sm);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radio-sm);
+  box-shadow: var(--sombra-suave);
+  transition: var(--transicion-base);
+}
+
+.btn-primario:hover {
+  background-color: var(--color-acento-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-media);
+}
+
+.btn-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  border: var(--borde-delicado);
+  font-weight: 500;
+  font-size: var(--texto-sm);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radio-sm);
+  box-shadow: var(--sombra-suave);
+  transition: var(--transicion-base);
+}
+
+.btn-secundario:hover {
+  background-color: var(--color-rosa-suave);
+  border-color: var(--color-rosa-medio);
+  transform: translateY(-2px);
+}
+
+/* Encabezado estándar de cada sección */
+.encabezado-seccion {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto var(--espacio-lg);
+}
+
+.encabezado-seccion h1 {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  margin-bottom: 0.5rem;
+}
+
+.encabezado-seccion p {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-base);
+}
+
+/* Tarjeta editorial base */
+.tarjeta-editorial {
+  background-color: var(--color-superficie);
+  border: var(--borde-delicado);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-moodboard);
+}
+
+@media (max-width: 640px) {
+  .app-main {
+    padding: var(--espacio-md) 1rem var(--espacio-lg);
+  }
+}

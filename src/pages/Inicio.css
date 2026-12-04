@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Estilos de la página Inicio
+   ========================================================================== */
+
+.inicio-pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xl);
+}
+
+/* Bienvenida Hero */
+.inicio-hero {
+  position: relative;
+  text-align: center;
+  padding: clamp(2rem, 5vw, 3.5rem) var(--espacio-lg);
+  background: linear-gradient(
+    135deg,
+    var(--color-superficie) 0%,
+    rgba(251, 213, 224, 0.45) 55%,
+    rgba(232, 213, 242, 0.45) 100%
+  );
+  overflow: hidden;
+}
+
+.inicio-etiqueta {
+  display: inline-block;
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-acento);
+  background-color: var(--color-superficie);
+  border: var(--borde-dorado);
+  padding: 0.35rem 1rem;
+  border-radius: var(--radio-pildora);
+  margin-bottom: var(--espacio-md);
+}
+
+.inicio-titulo {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  margin-bottom: var(--espacio-sm);
+}
+
+.inicio-script {
+  font-size: clamp(2.4rem, 5vw, 3.5rem);
+  display: inline-block;
+}
+
+.inicio-subtitulo {
+  max-width: 640px;
+  margin: 0 auto var(--espacio-lg);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-base);
+}
+
+.inicio-acciones-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-sm);
+  flex-wrap: wrap;
+}
+
+/* Outfit del día */
+.inicio-outfit-dia {
+  padding: var(--espacio-lg);
+}
+
+.outfit-dia-cabecera {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--espacio-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--espacio-lg);
+  padding-bottom: var(--espacio-md);
+  border-bottom: var(--borde-delicado);
+}
+
+.outfit-dia-cabecera h2 {
+  font-size: var(--texto-2xl);
+  margin-bottom: 0.25rem;
+}
+
+.outfit-dia-descripcion {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.outfit-dia-botones {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.outfit-dia-botones .btn-primario:disabled {
+  opacity: 0.85;
+  cursor: default;
+  transform: none;
+  background-color: var(--color-dorado);
+}
+
+.outfit-dia-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--espacio-md);
+}
+
+/* Accesos rápidos */
+.accesos-cabecera {
+  margin-bottom: var(--espacio-md);
+}
+
+.accesos-cabecera h2 {
+  font-size: var(--texto-2xl);
+}
+
+.accesos-cabecera p {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.accesos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--espacio-md);
+}
+
+.acceso-tarjeta {
+  padding: var(--espacio-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: var(--transicion-base);
+}
+
+.acceso-tarjeta:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-rosa-medio);
+  box-shadow: var(--sombra-media);
+}
+
+.acceso-superior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.acceso-icono {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radio-sm);
+  background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-lila));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+.acceso-badge {
+  font-size: var(--texto-xs);
+  font-weight: 500;
+  color: var(--color-acento);
+  background-color: var(--color-rosa-suave);
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--radio-pildora);
+}
+
+.acceso-titulo {
+  font-size: var(--texto-xl);
+}
+
+.acceso-descripcion {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+  flex: 1;
+}
+
+.acceso-enlace {
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--color-acento);
+}
+
+@media (max-width: 640px) {
+  .inicio-outfit-dia {
+    padding: var(--espacio-md);
+  }
+}

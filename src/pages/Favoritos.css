@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Estilos de la página Favoritos
+   ========================================================================== */
+
+.favoritos-pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-lg);
+}
+
+.favoritos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-lg);
+}
+
+.favorito-tarjeta {
+  padding: var(--espacio-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-md);
+}
+
+.favorito-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-md);
+  flex-wrap: wrap;
+  padding-bottom: var(--espacio-sm);
+  border-bottom: var(--borde-delicado);
+}
+
+.favorito-titulo {
+  font-size: var(--texto-xl);
+  margin-bottom: 0.25rem;
+}
+
+.favorito-ocasion {
+  display: inline-block;
+  font-size: var(--texto-xs);
+  font-weight: 500;
+  color: var(--color-acento);
+  background-color: var(--color-rosa-suave);
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--radio-pildora);
+}
+
+.favorito-prendas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: var(--espacio-md);
+}
+
+.favoritos-vacio {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--espacio-xl) var(--espacio-lg);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.favoritos-vacio-icono {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-lila));
+  color: var(--color-acento);
+  font-size: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.favoritos-vacio p {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+@media (max-width: 640px) {
+  .favorito-tarjeta {
+    padding: var(--espacio-md);
+  }
+}
