@@ -1,0 +1,112 @@
+/* Pantalla Agregar prenda: solo usa variables de tokens.css */
+
+.agregar-pagina {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--espacio-lg) var(--espacio-md);
+}
+
+.agregar-encabezado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--espacio-xs);
+  margin-bottom: var(--espacio-md);
+  color: var(--color-texto-suave);
+}
+
+.agregar-check {
+  color: var(--color-acento);
+}
+
+/* Tarjeta que contiene el formulario */
+.agregar-caja {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-md);
+  padding: var(--espacio-lg);
+  background: var(--color-superficie);
+  border: var(--borde-sutil);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+/* Cada campo: etiqueta arriba y caja de texto abajo */
+.agregar-caja label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.agregar-caja input,
+.agregar-caja select {
+  padding: 0.75rem 1rem;
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-base);
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  border: var(--borde-sutil);
+  border-radius: var(--radio-sm);
+}
+
+.agregar-caja input:focus,
+.agregar-caja select:focus {
+  outline: none;
+  border: var(--borde-acento);
+  box-shadow: 0 0 0 3px var(--color-acento-suave);
+}
+
+/* Mensaje de error debajo del campo */
+.agregar-error {
+  font-size: var(--texto-xs);
+  color: var(--color-acento);
+}
+
+/* Botones */
+.agregar-boton {
+  padding: 0.85rem 1.6rem;
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-base);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-blanco);
+  background: var(--color-acento);
+  border: 0;
+  border-radius: var(--radio-pildora);
+  box-shadow: var(--sombra-boton);
+  cursor: pointer;
+  transition: var(--transicion-base);
+}
+
+.agregar-boton:hover {
+  background: var(--color-acento-hover);
+  box-shadow: var(--sombra-boton-hover);
+}
+
+.agregar-boton--claro {
+  color: var(--color-acento);
+  background: var(--color-superficie);
+  border: var(--borde-acento);
+  box-shadow: none;
+}
+
+.agregar-boton--claro:hover {
+  background: var(--color-acento-suave);
+}
+
+/* Pantalla de confirmación */
+.agregar-confirmacion {
+  align-items: center;
+  text-align: center;
+}
+
+.agregar-miniatura {
+  width: 100%;
+  max-width: 200px;
+}
